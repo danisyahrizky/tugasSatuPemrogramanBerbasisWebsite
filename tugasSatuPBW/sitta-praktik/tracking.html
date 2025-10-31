@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tracking Pengiriman - Pemesanan Bahan Ajar UT</title>
+    
+    <link rel="stylesheet" href="css/style.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+    <div class="page-container">
+        
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <span class="toggle-text">MENU</span>
+                    <i class="fa-solid fa-bars toggle-icon"></i>
+                </button>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-link">
+                    <i class="fa-solid fa-house"></i>
+                    <span class="nav-text">Dashboard</span>
+                </a>
+                
+                <a href="stock.html" class="nav-link">
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                    <span class="nav-text">Informasi Bahan Ajar</span>
+                </a>
+                
+                <a href="tracking.html" class="nav-link active">
+                    <i class="fa-solid fa-truck-fast"></i>
+                    <span class="nav-text">Tracking Pengiriman</span>
+                </a>
+                
+                <span class="nav-section-title">
+                    <span class="nav-text">Laporan</span>
+                </span>
+                
+                <a href="#" class="nav-link">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span class="nav-text">Monitoring Progress DO</span>
+                </a>
+                
+                <a href="#" class="nav-link">
+                    <i class="fa-solid fa-file-lines"></i>
+                    <span class="nav-text">Rekap Bahan Ajar</span>
+                </a>
+                
+                <a href="#" class="nav-link">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    <span class="nav-text">Histori Transaksi</span>
+                </a>
+                
+                <a href="index.html" class="nav-link logout">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span class="nav-text">Logout</span>
+                </a>
+            </nav>
+        </aside>
+
+        <main class="main-content" id="mainContent">
+            <header class="main-header">
+                <h1>Tracking Pengiriman</h1>
+            </header>
+            
+            <div class="content-body">
+                
+                <div class="search-form-container">
+                    <form id="trackingForm">
+                        <label for="nomorDoInput">Masukkan Nomor Delivery Order (DO):</label>
+                        <div class="input-with-icon">
+                            <i class="fa-solid fa-truck"></i>
+                            <input type="text" id="nomorDoInput" placeholder="Contoh: 2023001234" required>
+                            <button type="submit" id="cariDoButton" class="btn">
+                                <i class="fa-solid fa-magnifying-glass"></i> Cari
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="trackingResult" class="tracking-result-container" style="display: none;">
+                    
+                    <h3>Hasil Pencarian</h3>
+                    
+                    <div class="result-section">
+                        <h4>Status Pengiriman</h4>
+                        <div class="progress-bar-container">
+                            <div id="progressBar" class="progress-bar-fill"></div>
+                        </div>
+                        <strong id="resultStatus"></strong>
+                        <p>Atas Nama: <span id="resultNama"></span></p>
+                    </div>
+
+                    <div class="result-section">
+                        <h4>Detail Pengiriman</h4>
+                        <ul class="detail-list">
+                            <li><strong>Ekspedisi:</strong> <span id="resultEkspedisi"></span></li>
+                            <li><strong>Tanggal Kirim:</strong> <span id="resultTglKirim"></span></li>
+                            <li><strong>Jenis Paket:</strong> <span id="resultPaket"></span></li>
+                            <li><strong>Total Pembayaran:</strong> <span id="resultTotal"></span></li>
+                        </ul>
+                    </div>
+
+                    <div class="result-section">
+                        <h4>Riwayat Perjalanan</h4>
+                        <ul id="resultHistory" class="tracking-history">
+                            </ul>
+                    </div>
+                </div>
+
+                <div id="trackingNotFound" class_A"tracking-not-found" style="display: none;">
+                    <p>Data untuk Nomor DO tersebut tidak ditemukan.</p>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
